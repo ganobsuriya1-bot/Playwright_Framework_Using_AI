@@ -1,0 +1,8 @@
+Updated product response: {
+  id: 1,
+  title: 'Updated Playwright API Test Product',
+  price: 59.99,
+  description: 'Updated product information for API testing.',
+  image: 'https://example.com/updated-product.png',
+  category: 'electronics'
+}

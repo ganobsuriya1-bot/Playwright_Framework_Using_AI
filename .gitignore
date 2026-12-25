@@ -1,0 +1,27 @@
+#Dependencies
+node_modules/
+
+#Environment
+.env
+
+# Playwright
+
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+#Reports
+/reports/
+/allure-report/
+/custom-report/
+
+#Tools
+.vscode/
+.playwright-cli/
+.playwright-mcp/
+.commoncode/
+.claude/
+.playwright/
+

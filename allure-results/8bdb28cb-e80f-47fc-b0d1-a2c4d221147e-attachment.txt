@@ -1,0 +1,5 @@
+### The test is currently paused at the start
+
+### Debugging Instructions
+- Run "playwright-cli attach tw-b29c1f" to attach to this test
+✅ Customer registration, re-login, search, and cart validation completed.

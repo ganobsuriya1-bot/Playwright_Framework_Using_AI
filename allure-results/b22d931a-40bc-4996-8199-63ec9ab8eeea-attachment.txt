@@ -1,0 +1,1 @@
+Categories returned: [ 'electronics', 'jewelery', "men's clothing", "women's clothing" ]

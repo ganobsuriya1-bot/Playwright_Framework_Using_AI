@@ -1,0 +1,4 @@
+### The test is currently paused at the start
+
+### Debugging Instructions
+- Run "playwright-cli attach tw-ffda06" to attach to this test

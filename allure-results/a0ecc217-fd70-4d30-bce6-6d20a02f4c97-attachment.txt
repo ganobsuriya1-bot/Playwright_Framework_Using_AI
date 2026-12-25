@@ -1,0 +1,14 @@
+Updated user response: {
+  email: 'updated.playwright.api@example.com',
+  username: 'updated-playwright-api-user',
+  password: 'PlaywrightTestPassword123',
+  name: { firstname: 'Playwright', lastname: 'Tester' },
+  address: {
+    city: 'Test City',
+    street: 'Test Street',
+    number: 42,
+    zipcode: '12345',
+    geolocation: { lat: '0', long: '0' }
+  },
+  phone: '123-456-7890'
+}

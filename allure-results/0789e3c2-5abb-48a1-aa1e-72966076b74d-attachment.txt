@@ -1,0 +1,8 @@
+Created product response: {
+  id: 21,
+  title: 'Playwright API Test Product',
+  price: 49.99,
+  description: 'A deterministic product payload for API testing.',
+  image: 'https://example.com/product.png',
+  category: 'electronics'
+}

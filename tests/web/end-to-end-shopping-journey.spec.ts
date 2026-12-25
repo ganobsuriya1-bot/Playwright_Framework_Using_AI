@@ -3,7 +3,7 @@ import { test, expect } from "../../fixtures/pageFixtures";
 import { Helper } from "../../utils/helper";
 import { RandomDataUtil } from "../../utils/dataGenerator";
 
-test("complete customer shopping journey @master @sanity @regression @web", async ({
+test("complete customer shopping journey @e2e @master @sanity @regression @web", async ({
   page,
   homePage,
   registerPage,
@@ -118,3 +118,5 @@ test("complete customer shopping journey @master @sanity @regression @web", asyn
 
 
 // npx playwright test ./tests/web/end-to-end-shopping-journey.spec.ts --project=chromium --headed  -> code to run in terminal.
+
+//Adding files to github: git add -- tests/web/end-to-end-shopping-journey.spec.ts package.json

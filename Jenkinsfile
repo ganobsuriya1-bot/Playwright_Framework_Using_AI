@@ -8,7 +8,7 @@ Pipeline Stages:
 2. Install Dependencies: Installs project dependencies using npm ci.
 3. Install Playwright Browsers & Dependencies: Installs Playwright browsers and copies the .env.example file to .env if it doesn't exist.
 4. Run Playwright Tests: Executes the selected Playwright test suite with the specified browser and mode (headless or headed).
-5. Post Actions: Archives and publishes available test reports, then sends an email notification.
+5. Post Actions: Archives test reports, publishes JUnit and Allure reports, and cleans up allure-results on success.
 6. Email Notification: Sends an email notification with the build status and links to the reports.
 7. Parameters: Allows users to select the test suite, browser, and mode for the test execution.
 
@@ -72,122 +72,50 @@ pipeline {
   }
   post {
     always {
-      script {
-        // Archive generated reports
-        archiveArtifacts(
-          artifacts: 'reports/**,custom-report/**,allure-results/**',
-          allowEmptyArchive: true
-        )
-
-        // Publish JUnit results when the XML report exists
-        if (fileExists('reports/results.xml')) {
-          junit(
-            testResults: 'reports/results.xml',
-            allowEmptyResults: false
-          )
-        } else {
-          echo 'JUnit XML report not found.'
-        }
-
-        // Publish Allure results when available
-        def allureFiles = findFiles(glob: 'allure-results/*')
-        if (allureFiles.length > 0) {
-          allure(
-            includeProperties: false,
-            results: [[path: 'allure-results']]
-          )
-        } else {
-          echo 'Allure results not found.'
-        }
-
-        // Publish the Playwright HTML report when it exists
-        if (fileExists('reports/index.html')) {
-          publishHTML(target: [
-            allowMissing: false,
-            alwaysLinkToLastBuild: true,
-            keepAll: true,
-            reportDir: 'reports',
-            reportFiles: 'index.html',
-            reportName: 'Playwright HTML Report'
-          ])
-        } else {
-          echo 'Playwright HTML report not found.'
-        }
-
-        // Publish the first custom HTML report when available
-        def customReports = findFiles(glob: 'custom-report/*.html')
-        if (customReports.length > 0) {
-          publishHTML(target: [
-            allowMissing: false,
-            alwaysLinkToLastBuild: true,
-            keepAll: true,
-            reportDir: 'custom-report',
-            reportFiles: customReports[0].name,
-            reportName: 'Custom Test Report'
-          ])
-        } else {
-          echo 'Custom HTML report not found. Skipping.'
-        }
-
-        def buildStatus = currentBuild.currentResult
-        echo "Final Build Status: ${buildStatus}"
-
-        def reportLinks = """
-          <a href="${env.BUILD_URL}">Open Jenkins Build</a>
-        """
-
-        if (fileExists('reports/index.html')) {
-          reportLinks += """
-            |
-            <a href="${env.BUILD_URL}Playwright_20HTML_20Report/">
-              Open Playwright HTML Report
-            </a>
-          """
-        }
-
-        if (customReports.length > 0) {
-          reportLinks += """
-            |
-            <a href="${env.BUILD_URL}Custom_20Test_20Report/">
-              Open Custom Report
-            </a>
-          """
-        }
-
-        emailext(
-          subject: "Jenkins Build: ${env.JOB_NAME} #${env.BUILD_NUMBER} - ${buildStatus}",
-          body: """
+      archiveArtifacts artifacts: 'reports/**,custom-report/**,allure-results/**', allowEmptyArchive: true
+      junit testResults: 'reports/results.xml', allowEmptyResults: true
+      allure includeProperties: false, results: [[path: 'allure-results']]
+      publishHTML([
+        allowMissing: true,
+        alwaysLinkToLastBuild: true,
+        keepAll: true,
+        reportDir: 'reports',
+        reportFiles: 'index.html',
+        reportName: 'Playwright HTML Report'
+      ])
+      publishHTML([
+        allowMissing: true,
+        alwaysLinkToLastBuild: true,
+        keepAll: true,
+        reportDir: 'custom-report',
+        reportFiles: 'index.html',
+        reportName: 'Custom Test Report'
+      ])
+      emailext(
+        subject: "Jenkins Build: ${env.JOB_NAME} #${env.BUILD_NUMBER} - ${currentBuild.currentResult}",
+        body: """
             <h2>Playwright Test Execution Report</h2>
             <p><b>Job:</b> ${env.JOB_NAME}</p>
             <p><b>Build:</b> #${env.BUILD_NUMBER}</p>
-            <p><b>Status:</b> ${buildStatus}</p>
+            <p><b>Status:</b> ${currentBuild.currentResult}</p>
             <p><b>Test Suite:</b> ${params.TEST_SUITE}</p>
             <p><b>Browser:</b> ${params.BROWSER}</p>
-            <p><b>Mode:</b> ${params.MODE}</p>
-            <p>${reportLinks}</p>
-          """,
-          to: 'ganobsuriya1@gmail.com',
-          from: 'ganobsuriya1@gmail.com',
-          replyTo: 'ganobsuriya1@gmail.com',
-          mimeType: 'text/html'
-        )
-      }
+            <p>
+              <a href="${env.BUILD_URL}">Open Jenkins Build</a> |
+              <a href="${env.BUILD_URL}Playwright_20HTML_20Report">Open Playwright HTML Report</a> |
+              <a href="${env.BUILD_URL}Custom_20Test_20Report">Open Custom Report</a>
+            </p>
+        """,
+        to: "ganobsuriya1@gmail.com", //Replace with the recipient's email address
+        from: "ganobsuriya1@gmail.com", //Replace with the sender's email address
+        replyTo: "ganobsuriya1@gmail.com",  //Replace with the recipient's email address
+        mimeType: "text/html" //Defines the format of the email body. text/html allows HTML formatting (tables, colors, bold text, links, etc.).
+      )
     }
     success {
-      powershell '''
-        $resultPaths = @(
-          'reports',
-          'custom-report',
-          'allure-results',
-          'test-results'
-        )
-
-        foreach ($path in $resultPaths) {
-          if (Test-Path -LiteralPath $path) {
-            Remove-Item -LiteralPath $path -Recurse -Force
-          }
-        }
-      '''
+      script {
+        powershell 'Remove-Item -Recurse -Force allure-results'
+      }
     }
   }
 }

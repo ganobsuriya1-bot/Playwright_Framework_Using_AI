@@ -106,7 +106,7 @@ pipeline {
               <a href="${env.BUILD_URL}Custom_20Test_20Report">Open Custom Report</a>
             </p>
         """,
-        to: "ganobsuriya1@gmail.comm", //Replace with the recipient's email address
+        to: "ganobsuriya1@gmail.com", //Replace with the recipient's email address
         from: "ganobsuriya1@gmail.com", //Replace with the sender's email address
         replyTo: "ganobsuriya1@gmail.com",  //Replace with the recipient's email address
         mimeType: "text/html" //Defines the format of the email body. text/html allows HTML formatting (tables, colors, bold text, links, etc.).

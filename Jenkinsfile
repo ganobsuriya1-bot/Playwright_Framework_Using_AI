@@ -59,6 +59,19 @@ pipeline {
       }
     }
     
+    stage('Clean Previous Test Results') {
+      steps {
+        powershell '''
+            @("allure-results", "reports", "custom-report/output") |
+            ForEach-Object {
+                if (Test-Path $_) {
+                    Remove-Item $_ -Recurse -Force
+                }
+            }
+        '''
+      }
+    }
+
     stage('▶️ Run Playwright Tests') {
       steps {
         script {
@@ -112,10 +125,10 @@ pipeline {
         mimeType: "text/html" //Defines the format of the email body. text/html allows HTML formatting (tables, colors, bold text, links, etc.).
       )
     }
-    success {
-      script {
-        powershell 'Remove-Item -Recurse -Force allure-results'
-      }
-    }
+    // success { 
+    //   script {
+    //     powershell 'Remove-Item -Recurse -Force allure-results'
+    //   }
+    // }
   }
 }

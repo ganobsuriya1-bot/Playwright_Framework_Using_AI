@@ -15,7 +15,7 @@ node_modules/
 #Reports
 /reports/
 /allure-report/
-/custom-report/
+# /custom-report/
 
 #Tools
 .vscode/

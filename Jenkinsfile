@@ -7,10 +7,11 @@ Pipeline Stages:
 1. Checkout: Checks out the source code from the repository.
 2. Install Dependencies: Installs project dependencies using npm ci.
 3. Install Playwright Browsers & Dependencies: Installs Playwright browsers and copies the .env.example file to .env if it doesn't exist.
-4. Run Playwright Tests: Executes the selected Playwright test suite with the specified browser and mode (headless or headed).
-5. Post Actions: Archives test reports, publishes JUnit and Allure reports, and cleans up allure-results on success.
-6. Email Notification: Sends an email notification with the build status and links to the reports.
-7. Parameters: Allows users to select the test suite, browser, and mode for the test execution.
+4. Clean Previous Test Results: Removes previous test results and reports to ensure a clean test run.
+5. Run Playwright Tests: Executes the selected Playwright test suite with the specified browser and mode (headless or headed).
+6. Post Actions: Archives test reports, publishes JUnit and Allure reports, and cleans up allure-results on success.
+7. Email Notification: Sends an email notification with the build status and links to the reports.
+8. Parameters: Allows users to select the test suite, browser, and mode for the test execution.
 
 */
 
@@ -125,10 +126,5 @@ pipeline {
         mimeType: "text/html" //Defines the format of the email body. text/html allows HTML formatting (tables, colors, bold text, links, etc.).
       )
     }
-    // success { 
-    //   script {
-    //     powershell 'Remove-Item -Recurse -Force allure-results'
-    //   }
-    // }
   }
 }

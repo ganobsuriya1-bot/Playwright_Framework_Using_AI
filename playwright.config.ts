@@ -13,6 +13,7 @@ reporter: [
 //['json', { outputFile: 'reports/results.json' }], // JSON Report
 ["junit", { outputFile: "reports/results.xml" }], // JUnit XML Report
 ["allure-playwright", { outputFolder: "allure-results" }], // Allure Report
+["./custom-report/CustomReporter.ts"], // Custom HTML Report
 ],
 use: {
 trace: "on-first-retry",
